@@ -1,7 +1,8 @@
 bibentry(
   bibtype  = "Manual",
-  title    = "IRresponsible: Simple infrared spectrum to peak text conversion",
-  author   = person("Valentin", "Geiger"),
+  title    = "IRresponsible: IR Spectra Peak Picker and Formatter for Chemical Publications",
+  author   = person("Your", "Name"),
   year     = format(Sys.Date(), "%Y"),
-  note     = "R package version 0.0.1"
+  note     = paste("R package version", packageVersion("IRresponsible")),
+  url      = "https://github.com/yourname/IRresponsible"
 )

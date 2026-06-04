@@ -1,0 +1,27 @@
+Package: IRresponsible
+Title: IR Spectra Peak Picker and Formatter for Chemical Publications
+Version: 0.1.0
+Authors@R: 
+    person("Valentin", "Geiger", email = "geiger@westbor.com",
+        role = c("aut", "cre"), comment = c(ORCID = "0000-0001-8794-2583"))
+Description: Reads ATR-FTIR spectra exported as CSV files (Spectragryph
+    format), normalises transmission to 100 %, detects absorption peaks,
+    assigns intensity labels (vs / s / m / w), and exports formatted peak
+    lists ready for chemical publications (Organic Letters, JACS, etc.)
+    together with verification plots. Batch processing of entire folders
+    is supported.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    ggplot2,
+    tools
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+Config/testthat/edition: 3
+VignetteBuilder: knitr
+URL: https://github.com/VJGeiger/IRresponsible
+BugReports: https://github.com/VJGeiger/IRresponsible/issues
+Config/roxygen2/version: 8.0.0

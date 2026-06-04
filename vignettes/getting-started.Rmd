@@ -1,0 +1,136 @@
+---
+title: "Getting started with IRresponsible"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with IRresponsible}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment  = "#>"
+)
+library(IRresponsible)
+```
+
+## Overview
+
+`IRresponsible` takes an ATR-FTIR spectrum exported from Spectragryph and
+turns it into the formatted peak list required by most chemistry journals —
+with minimal effort and full control over every detection parameter.
+
+## Example spectra
+
+IRresponsible ships three synthetic example spectra in `inst/example_data/`.
+These are realistic spectra built from literature-documented peak positions
+(NIST WebBook / SDBS) — not raw instrument files, but fully functional for
+exploring and testing the package.
+
+| File | Compound | Key peak |
+|---|---|---|
+| `ethanol.csv` | Ethanol (C₂H₅OH) | 1089 cm⁻¹ (C–O, vs) |
+| `acetone.csv` | Acetone (C₃H₆O) | 1715 cm⁻¹ (C=O, vs) |
+| `caffeine.csv` | Caffeine (C₈H₁₀N₄O₂) | 1699 + 1659 cm⁻¹ (two C=O, vs) |
+
+```{r list-examples}
+ex <- system.file("example_data", package = "IRresponsible")
+list.files(ex, pattern = "\\.csv$")
+```
+
+## Single-file workflow
+
+```{r single-file}
+spec  <- read_ir(file.path(ex, "acetone.csv"))
+peaks <- pick_peaks(spec)
+peaks
+```
+
+```{r format}
+cat(format_peaks(peaks), "\n")
+```
+
+```{r plot, fig.width = 7, fig.height = 4}
+ir_plot(spec, peaks, title = "Acetone (example)")
+```
+
+The acetone C=O stretch at ~1715 cm⁻¹ stands out clearly as "vs".
+
+## Comparing all three examples
+
+```{r all-three}
+compounds <- c("ethanol", "acetone", "caffeine")
+for (cpd in compounds) {
+  spec  <- read_ir(file.path(ex, paste0(cpd, ".csv")))
+  peaks <- pick_peaks(spec)
+  cat(cpd, ":\n  ", format_peaks(peaks), "\n\n")
+}
+```
+
+## Tuning the parameters
+
+All settings live in `ir_params()`. The most useful knobs:
+
+```{r params}
+# See all defaults
+ir_params()
+```
+
+| Parameter | What to change it for |
+|---|---|
+| `peak_m` | Too many noise peaks → increase; missing shoulders → decrease |
+| `threshold_low_wn_mult` | Too many / too few fingerprint peaks |
+| `threshold_high_wn_mult` | Too many / too few OH / NH / CH peaks |
+| `cutoff_vs` / `cutoff_s` / `cutoff_m` | Intensity labels don't match what you'd assign by eye |
+
+```{r tuning, fig.width = 7, fig.height = 4}
+p <- ir_params(
+  peak_m    = 8,       # stricter detection
+  cutoff_vs = 15       # only label as vs below 15 % T
+)
+
+spec  <- read_ir(file.path(ex, "caffeine.csv"))
+peaks <- pick_peaks(spec, params = p)
+ir_plot(spec, peaks, title = "Caffeine — tuned params")
+```
+
+## Batch processing
+
+Once you are happy with parameters on a representative spectrum, run a whole
+folder in one call:
+
+```{r batch, eval = FALSE}
+batch_process(
+  in_dir   = "path/to/spectra/",
+  out_dir  = "path/to/results/",   # defaults to in_dir/IR_output/
+  params   = p,
+  save_png = TRUE
+)
+```
+
+Or try it on the example data folder:
+
+```{r batch-example}
+tmp   <- tempdir()
+res   <- batch_process(ex, out_dir = tmp, save_png = FALSE, verbose = FALSE)
+names(res)
+cat(res[["acetone.csv"]], "\n")
+```
+
+`batch_process()` returns a named list of the formatted strings so you can
+inspect results programmatically without opening files.
+
+## Intensity scale
+
+Each peak is classified individually by its absolute transmission value after
+normalisation:
+
+| Label | Meaning     | Default range |
+|-------|-------------|---------------|
+| vs    | very strong | < 20 % T      |
+| s     | strong      | 20 – 40 % T   |
+| m     | medium      | 40 – 65 % T   |
+| w     | weak        | ≥ 65 % T      |
+
+All boundaries are adjustable via `ir_params(cutoff_vs, cutoff_s, cutoff_m)`.
