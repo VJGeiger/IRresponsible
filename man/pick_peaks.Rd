@@ -2,7 +2,7 @@
 % Please edit documentation in R/peaks.R
 \name{pick_peaks}
 \alias{pick_peaks}
-\title{Pick significant absorption peaks from a normalised IR spectrum}
+\title{Pick significant absorption peaks from a preprocessed IR spectrum}
 \usage{
 pick_peaks(spec, params = ir_params())
 }
@@ -13,36 +13,23 @@ pick_peaks(spec, params = ir_params())
 \item{params}{A parameter list from \code{\link[=ir_params]{ir_params()}}.}
 }
 \value{
-A \code{data.frame} with columns:
-\describe{
-\item{\code{wn}}{Wavenumber (cm\eqn{^{-1}}), sorted descending.}
-\item{\code{tm}}{Transmission (\%) at the peak minimum.}
-\item{\code{intensity}}{Intensity label: \code{"vs"}, \code{"s"}, \code{"m"}, or \code{"w"}.}
-}
-Returns a zero-row \code{data.frame} (with the same columns) when no peaks
-survive the filter.
+A \code{data.frame} with columns \code{wn}, \code{tm}, and \code{intensity}, sorted
+by descending wavenumber. Returns a zero-row data.frame if no peaks pass.
 }
 \description{
-Calls \code{\link[=find_peaks_ir]{find_peaks_ir()}} to locate all local minima, then applies a
-mean-based significance filter separately for wavenumbers above and below
-2000 cm\eqn{^{-1}}. The split is necessary because the 2000–2500
-cm\eqn{^{-1}} window is routinely suppressed in ATR spectra; a single
-global threshold would either reject real fingerprint peaks or pass noise in
-the high-wavenumber region.
+Locates local minima with \code{\link[=find_peaks_ir]{find_peaks_ir()}}, filters them
+using a spectrum-relative significance threshold derived from the spectrum
+mean (\code{crit}), then assigns intensity labels with
+\code{\link[=assign_intensity]{assign_intensity()}}.
 }
 \details{
-Loosen or tighten the filters via \code{threshold_high_wn_mult} and
-\code{threshold_low_wn_mult} in \code{\link[=ir_params]{ir_params()}}.
+The C-H region (2800-3150 cm\eqn{^{-1}}) uses a looser filter controlled
+by \code{params$ch_region_mult}, matching the original script behaviour.
 }
 \examples{
 \dontrun{
 spec  <- read_ir("spectrum.csv")
 peaks <- pick_peaks(spec)
-peaks
-
-# If too few peaks are found, loosen the fingerprint threshold
-p     <- ir_params(threshold_low_wn_mult = 1.15)
-peaks <- pick_peaks(spec, params = p)
 }
 
 }

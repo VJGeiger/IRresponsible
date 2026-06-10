@@ -1,0 +1,710 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="574.31506"
+   viewBox="0 0 574.31506 396"
+   role="img"
+   version="1.1"
+   id="svg52"
+   sodipodi:docname="user_workflow.svg"
+   height="396"
+   inkscape:version="1.4.4 (dcaf3e7d9e, 2026-05-05)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview52"
+     pagecolor="#505050"
+     bordercolor="#eeeeee"
+     borderopacity="1"
+     inkscape:showpageshadow="0"
+     inkscape:pageopacity="0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#505050"
+     inkscape:zoom="0.94193548"
+     inkscape:cx="107.22603"
+     inkscape:cy="203.83562"
+     inkscape:window-width="1536"
+     inkscape:window-height="795"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg52" />
+  <title
+     id="title1">IRresponsible user workflow</title>
+  <desc
+     id="desc1">Step-by-step workflow for a chemist using IRresponsible to process IR spectra</desc>
+  <defs
+     id="defs27">
+    <marker
+       style="overflow:visible"
+       id="ArrowWide"
+       refX="0"
+       refY="0"
+       orient="auto-start-reverse"
+       inkscape:stockid="Wide arrow"
+       markerWidth="1"
+       markerHeight="1"
+       viewBox="0 0 1 1"
+       inkscape:isstock="true"
+       inkscape:collect="always"
+       preserveAspectRatio="xMidYMid">
+      <path
+         style="fill:none;stroke:context-stroke;stroke-width:1;stroke-linecap:butt"
+         d="M 3,-3 0,0 3,3"
+         transform="rotate(180,0.125,0)"
+         sodipodi:nodetypes="ccc"
+         id="path52" />
+    </marker>
+    <marker
+       id="arrow"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 2,1 8,5 2,9"
+         fill="none"
+         stroke="context-stroke"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path1" />
+    </marker>
+    <mask
+       id="imagine-text-gaps-hv7j8f"
+       maskUnits="userSpaceOnUse">
+      <rect
+         x="0"
+         y="0"
+         width="680"
+         height="620"
+         fill="#ffffff"
+         id="rect1" />
+      <rect
+         x="287.49167"
+         y="14"
+         width="105.01667"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect2" />
+      <rect
+         x="261.07501"
+         y="57.333332"
+         width="158.35001"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect3" />
+      <rect
+         x="258.19165"
+         y="73.333336"
+         width="163.61667"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect4" />
+      <rect
+         x="287.10001"
+         y="125.33334"
+         width="105.8"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect5" />
+      <rect
+         x="243"
+         y="141.33333"
+         width="194"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect6" />
+      <rect
+         x="81.216667"
+         y="197.33333"
+         width="137.56667"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect7" />
+      <rect
+         x="56.48333"
+         y="218.33333"
+         width="187.03334"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect8" />
+      <rect
+         x="123.05"
+         y="164"
+         width="53.900002"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect9" />
+      <rect
+         x="88.025002"
+         y="269.33334"
+         width="123.95"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect10" />
+      <rect
+         x="82.208328"
+         y="285.33334"
+         width="135.58334"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect11" />
+      <rect
+         x="80.549995"
+         y="333.33334"
+         width="138.89999"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect12" />
+      <rect
+         x="77.583328"
+         y="349.33334"
+         width="144.83333"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect13" />
+      <rect
+         x="297.46667"
+         y="193.33333"
+         width="85.066666"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect14" />
+      <rect
+         x="233.075"
+         y="209.33333"
+         width="213.85001"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect15" />
+      <rect
+         x="256.25"
+         y="261.33334"
+         width="167.5"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect16" />
+      <rect
+         x="264.21667"
+         y="277.33334"
+         width="151.56667"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect17" />
+      <rect
+         x="288.06665"
+         y="290.33334"
+         width="103.86667"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect18" />
+      <rect
+         x="280.95834"
+         y="341.33334"
+         width="118.08334"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect19" />
+      <rect
+         x="271.19165"
+         y="357.33334"
+         width="137.61667"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect20" />
+      <rect
+         x="174.5"
+         y="409.33334"
+         width="91.033333"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect21" />
+      <rect
+         x="155.04167"
+         y="425.33334"
+         width="129.91666"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect22" />
+      <rect
+         x="411.375"
+         y="409.33334"
+         width="97.25"
+         height="21.333334"
+         fill="#000000"
+         rx="2"
+         id="rect23" />
+      <rect
+         x="410.77499"
+         y="425.33334"
+         width="98.449997"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect24" />
+      <rect
+         x="58"
+         y="488"
+         width="83.433334"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect25" />
+      <rect
+         x="178"
+         y="488"
+         width="147.41667"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect26" />
+      <rect
+         x="378"
+         y="488"
+         width="85.75"
+         height="19.333332"
+         fill="#000000"
+         rx="2"
+         id="rect27" />
+    </mask>
+    <marker
+       id="arrow-6"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 2,1 8,5 2,9"
+         fill="none"
+         stroke="context-stroke"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path1-4" />
+    </marker>
+    <marker
+       id="arrow-2"
+       viewBox="0 0 10 10"
+       refX="8"
+       refY="5"
+       markerWidth="6"
+       markerHeight="6"
+       orient="auto-start-reverse">
+      <path
+         d="M 2,1 8,5 2,9"
+         fill="none"
+         stroke="context-stroke"
+         stroke-width="1.5"
+         stroke-linecap="round"
+         stroke-linejoin="round"
+         id="path1-9" />
+    </marker>
+  </defs>
+  <!-- Step 1 -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g29"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="220"
+       y="50"
+       width="240"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect28" />
+    <text
+       x="340"
+       y="64.815071"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text28">Export spectra as CSV</text>
+    <text
+       x="340"
+       y="79.815071"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text29">Any IR software, any format</text>
+  </g>
+  <line
+     x1="374.31506"
+     y1="44"
+     x2="374.31506"
+     y2="68"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line29" />
+  <!-- Step 2 -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g31"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="220"
+       y="118"
+       width="240"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect29" />
+    <text
+       x="340"
+       y="132.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text30">load_spectra()</text>
+    <text
+       x="340"
+       y="147.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text31">Auto-detects sep, header, format</text>
+  </g>
+  <line
+     x1="374.31506"
+     y1="112"
+     x2="374.31506"
+     y2="136"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line31" />
+  <!-- Step 3 optional branch -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g33"
+     transform="translate(-40,-40.991653)">
+    <rect
+       x="40"
+       y="186"
+       width="220"
+       height="56"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect31" />
+    <text
+       x="150"
+       y="204.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text32">consensus_peaks()</text>
+    <text
+       x="150"
+       y="224.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text33">Find peaks shared across series</text>
+  </g>
+  <text
+     x="110"
+     y="133.82341"
+     text-anchor="middle"
+     style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:auto;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="text34">optional</text>
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g36"
+     transform="translate(-40,-40.991653)">
+    <rect
+       x="40"
+       y="262"
+       width="220"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect34" />
+    <text
+       x="150"
+       y="276.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text35">consensus_plot()</text>
+    <text
+       x="150"
+       y="291.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text36">Overlay + red highlight</text>
+  </g>
+  <line
+     x1="110"
+     y1="201.00835"
+     x2="110"
+     y2="221.00835"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line36" />
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g38"
+     transform="translate(-40,-40.991653)">
+    <rect
+       x="40"
+       y="326"
+       width="220"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect36" />
+    <text
+       x="150"
+       y="340.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text37">consensus_to_wn()</text>
+    <text
+       x="150"
+       y="355.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text38">Extract wavenumber list</text>
+  </g>
+  <line
+     x1="110"
+     y1="265.00836"
+     x2="110"
+     y2="285.00836"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line38" />
+  <!-- Arrow from optional branch back to main -->
+  <path
+     d="m 260,348 h 80 v 42"
+     fill="none"
+     stroke="var(--color-border-secondary)"
+     stroke-width="1"
+     marker-end="url(#arrow)"
+     mask="url(#imagine-text-gaps-hv7j8f)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="path38"
+     transform="translate(34.315069,-50)" />
+  <!-- Step 4 params -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+     id="g40"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="220"
+       y="186"
+       width="240"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="rect38" />
+    <text
+       x="340"
+       y="200.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text39">ir_params()</text>
+    <text
+       x="340"
+       y="215.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       id="text40">Tune peak_m, anchors, report_peaks</text>
+  </g>
+  <line
+     x1="374.31506"
+     y1="180"
+     x2="374.31506"
+     y2="204"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line40" />
+  <!-- Step 5 single check -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g43"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="220"
+       y="254"
+       width="240"
+       height="56"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect40" />
+    <text
+       x="340"
+       y="268.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text41">read_ir() + pick_peaks()</text>
+    <text
+       x="340"
+       y="283.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text42">Check one spectrum first</text>
+    <text
+       x="340"
+       y="296.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text43">ir_plot() to verify</text>
+  </g>
+  <line
+     x1="374.31506"
+     y1="260"
+     x2="374.31506"
+     y2="284"
+     marker-end="url(#arrow)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:none;stroke:#9c9a92;stroke-width:1.5px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="line43" />
+  <line
+     x1="337.34946"
+     y1="372.92993"
+     x2="413.21399"
+     y2="372.92993"
+     marker-end="url(#arrow-6)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;fill:none;stroke:#9c9a92;stroke-width:1.5;stroke-linecap:butt;stroke-linejoin:miter;marker-start:url(#ArrowWide);marker-end:url(#arrow-6);stroke-dasharray:none"
+     id="line43-0" />
+  <!-- Step 6 batch -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g45"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="220"
+       y="334"
+       width="240"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect43" />
+    <text
+       x="340"
+       y="348.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text44">batch_process()</text>
+    <text
+       x="340"
+       y="363.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text45">Whole folder, recursive</text>
+  </g>
+  <line
+     x1="220.75647"
+     y1="306.27264"
+     x2="253.89253"
+     y2="306.27264"
+     marker-end="url(#arrow-2)"
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;fill:none;stroke:#9c9a92;stroke-width:1.76252px;stroke-linecap:butt;stroke-linejoin:miter;marker-end:url(#arrow-2)"
+     id="line45-5" />
+  <!-- Step 7 outputs -->
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g47"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="140"
+       y="402"
+       width="160"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect45" />
+    <text
+       x="220"
+       y="416.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text46">_IRpeaks.txt</text>
+    <text
+       x="220"
+       y="431.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text47">Paste into manuscript</text>
+  </g>
+  <g
+     style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#000000;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+     id="g49"
+     transform="translate(34.315069,-50)">
+    <rect
+       x="380"
+       y="402"
+       width="160"
+       height="44"
+       rx="8"
+       stroke-width="0.5"
+       style="color:#fbfbfe;font-weight:400;font-size:16px;font-family:'Anthropic Sans', '-apple-system', BlinkMacSystemFont, 'Segoe UI', sans-serif;dominant-baseline:auto;text-anchor:start;opacity:1;fill:#333333;stroke:none;stroke-width:0.5px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="rect47" />
+    <text
+       x="460"
+       y="416.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Semi-Bold';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text48">_IRpeaks.png</text>
+    <text
+       x="460"
+       y="431.81506"
+       text-anchor="middle"
+       dominant-baseline="central"
+       style="color:#fbfbfe;font-style:normal;font-variant:normal;font-weight:500;font-stretch:normal;font-size:13.3333px;font-family:'CMU Bright';-inkscape-font-specification:'CMU Bright, Medium';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;dominant-baseline:central;text-anchor:middle;opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:1px;stroke-linecap:butt;stroke-linejoin:miter"
+       id="text49">Verification plot</text>
+  </g>
+  <!-- Legend -->
+  <path
+     style="opacity:1;fill:#333333;fill-opacity:1;stroke:#9c9a92;stroke-width:1.6;stroke-dasharray:none;stroke-opacity:1"
+     d="m 374.59708,327.67861 v 44.29104"
+     id="path53" />
+</svg>

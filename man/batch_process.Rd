@@ -10,6 +10,7 @@ batch_process(
   params = ir_params(),
   save_png = TRUE,
   pattern = "\\\\.csv$",
+  recursive = TRUE,
   verbose = TRUE
 )
 }

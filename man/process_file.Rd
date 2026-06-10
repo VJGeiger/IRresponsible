@@ -37,8 +37,8 @@ verification PNG with \code{\link[=ir_plot]{ir_plot()}}. This is the workhorse c
 \details{
 Output file names are derived from the input file stem:
 \itemize{
-\item \verb{<stem>_IRpeaks.txt} — publication-ready peak string.
-\item \verb{<stem>_IRpeaks.png} — verification plot (if \code{save_png = TRUE}).
+\item \verb{<stem>_IRpeaks.txt} -- publication-ready peak string.
+\item \verb{<stem>_IRpeaks.png} -- verification plot (if \code{save_png = TRUE}).
 }
 }
 \examples{

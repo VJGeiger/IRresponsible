@@ -17,9 +17,10 @@ library(IRresponsible)
 
 ## Overview
 
-`IRresponsible` takes an ATR-FTIR spectrum exported from Spectragryph and
-turns it into the formatted peak list required by most chemistry journals —
-with minimal effort and full control over every detection parameter.
+`IRresponsible` takes an ATR-FTIR spectrum exported as CSV from any IR
+software, preprocesses it, and turns it into the formatted peak list required
+by most chemistry journals — with minimal effort and full control over every
+detection parameter.
 
 ## Example spectra
 
@@ -30,9 +31,9 @@ exploring and testing the package.
 
 | File | Compound | Key peak |
 |---|---|---|
-| `ethanol.csv` | Ethanol (C₂H₅OH) | 1089 cm⁻¹ (C–O, vs) |
-| `acetone.csv` | Acetone (C₃H₆O) | 1715 cm⁻¹ (C=O, vs) |
-| `caffeine.csv` | Caffeine (C₈H₁₀N₄O₂) | 1699 + 1659 cm⁻¹ (two C=O, vs) |
+| `ethanol.csv` | Ethanol (C2H5OH) | 1089 cm-1 (C-O, vs) |
+| `acetone.csv` | Acetone (C3H6O) | 1715 cm-1 (C=O, vs) |
+| `caffeine.csv` | Caffeine (C8H10N4O2) | 1699 + 1659 cm-1 (two C=O, vs) |
 
 ```{r list-examples}
 ex <- system.file("example_data", package = "IRresponsible")
@@ -55,7 +56,7 @@ cat(format_peaks(peaks), "\n")
 ir_plot(spec, peaks, title = "Acetone (example)")
 ```
 
-The acetone C=O stretch at ~1715 cm⁻¹ stands out clearly as "vs".
+The acetone C=O stretch at ~1715 cm-1 stands out clearly as "vs".
 
 ## Comparing all three examples
 
@@ -79,20 +80,20 @@ ir_params()
 
 | Parameter | What to change it for |
 |---|---|
-| `peak_m` | Too many noise peaks → increase; missing shoulders → decrease |
-| `threshold_low_wn_mult` | Too many / too few fingerprint peaks |
-| `threshold_high_wn_mult` | Too many / too few OH / NH / CH peaks |
-| `cutoff_vs` / `cutoff_s` / `cutoff_m` | Intensity labels don't match what you'd assign by eye |
+| `peak_m` | Too many noise peaks -> increase; missing shoulders -> decrease |
+| `anchor_vs` / `anchor_s` / `anchor_m` | Intensity labels don't match what you'd assign by eye |
+| `smooth_span` | Baseline correction too aggressive or too weak |
+| `ch_region_mult` | Too many / too few C-H peaks in 2800-3150 cm-1 region |
 
 ```{r tuning, fig.width = 7, fig.height = 4}
 p <- ir_params(
-  peak_m    = 8,       # stricter detection
-  cutoff_vs = 15       # only label as vs below 15 % T
+  peak_m    = 8,    # stricter peak detection
+  anchor_vs = 45    # shift vs threshold slightly
 )
 
 spec  <- read_ir(file.path(ex, "caffeine.csv"))
 peaks <- pick_peaks(spec, params = p)
-ir_plot(spec, peaks, title = "Caffeine — tuned params")
+ir_plot(spec, peaks, title = "Caffeine -- tuned params")
 ```
 
 ## Batch processing
@@ -103,7 +104,7 @@ folder in one call:
 ```{r batch, eval = FALSE}
 batch_process(
   in_dir   = "path/to/spectra/",
-  out_dir  = "path/to/results/",   # defaults to in_dir/IR_output/
+  out_dir  = "path/to/results/",
   params   = p,
   save_png = TRUE
 )
@@ -123,14 +124,17 @@ inspect results programmatically without opening files.
 
 ## Intensity scale
 
-Each peak is classified individually by its absolute transmission value after
-normalisation:
+Each peak is classified relative to the spectrum's own absorption level.
+The correction factor `diffcrit = 100 - mean(spectrum)` shifts the anchor
+points down for highly absorbing samples, so that intensity labels remain
+meaningful across different instruments, sample preparations, and compounds.
 
-| Label | Meaning     | Default range |
-|-------|-------------|---------------|
-| vs    | very strong | < 20 % T      |
-| s     | strong      | 20 – 40 % T   |
-| m     | medium      | 40 – 65 % T   |
-| w     | weak        | ≥ 65 % T      |
+| Label | Meaning     | Effective cutoff              |
+|-------|-------------|-------------------------------|
+| vs    | very strong | < `anchor_vs - 2 * diffcrit`  |
+| s     | strong      | < `anchor_s  - 2 * diffcrit`  |
+| m     | medium      | < `anchor_m  - 2 * diffcrit`  |
+| w     | weak        | >= effective medium cutoff    |
 
-All boundaries are adjustable via `ir_params(cutoff_vs, cutoff_s, cutoff_m)`.
+Default anchors are 50 / 75 / 90 % T. All are adjustable via
+`ir_params(anchor_vs, anchor_s, anchor_m)`.

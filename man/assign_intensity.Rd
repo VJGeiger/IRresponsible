@@ -4,39 +4,40 @@
 \alias{assign_intensity}
 \title{Assign intensity labels to absorption peaks}
 \usage{
-assign_intensity(tm, params = ir_params())
+assign_intensity(tm, spec_tm, params = ir_params())
 }
 \arguments{
-\item{tm}{Numeric vector of transmission values (0–100) for each peak.}
+\item{tm}{Numeric vector of transmission values for each peak.}
+
+\item{spec_tm}{Numeric vector of transmission values for the full spectrum,
+used to compute the correction factor.}
 
 \item{params}{A parameter list from \code{\link[=ir_params]{ir_params()}}.}
 }
 \value{
-Character vector of the same length as \code{tm}, with values \code{"vs"},
-\code{"s"}, \code{"m"}, or \code{"w"}.
+Character vector of the same length as \code{tm}.
 }
 \description{
-Each peak is classified individually by its absolute transmission value
-after normalisation to 100 \%. The four classes and their default
-transmission boundaries are:
+Uses the spectrum mean to compute a per-spectrum correction factor
+\code{diffcrit = 100 - mean(spec_tm)}, then applies it to the anchor points:
 }
 \details{
-\tabular{lll}{
-   Label \tab Meaning \tab Default range (\% T) \cr
-   vs \tab very strong \tab < \code{cutoff_vs} (20) \cr
-   s \tab strong \tab \code{cutoff_vs}–\code{cutoff_s} (20–40) \cr
-   m \tab medium \tab \code{cutoff_s}–\code{cutoff_m} (40–65) \cr
-   w \tab weak \tab ≥ \code{cutoff_m} (65) \cr
+\tabular{ll}{
+   Label \tab Effective cutoff \cr
+   vs \tab < \code{anchor_vs - 2 * diffcrit} \cr
+   s \tab < \code{anchor_s  - 2 * diffcrit} \cr
+   m \tab < \code{anchor_m  - 2 * diffcrit} \cr
+   w \tab >= effective medium cutoff \cr
 }
 
 
-All cutoffs are set via \code{\link[=ir_params]{ir_params()}}.
+This mirrors the original script logic: a highly absorbing spectrum
+(low mean, large diffcrit) shifts all thresholds down so that peaks
+are labelled relative to the spectrum's own absorption level rather
+than against fixed global values.
 }
 \examples{
-assign_intensity(c(10, 30, 55, 80))
-
-# Custom cutoffs
-p <- ir_params(cutoff_vs = 15, cutoff_s = 35, cutoff_m = 60)
-assign_intensity(c(10, 30, 55, 80), params = p)
+spec_tm <- c(rep(95, 200), rep(15, 10), rep(95, 200))
+assign_intensity(c(10, 40, 70, 90), spec_tm)
 
 }

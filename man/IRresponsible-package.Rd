@@ -6,14 +6,19 @@
 \alias{IRresponsible-package}
 \title{IRresponsible: IR Spectra Peak Picker and Formatter}
 \description{
-\code{IRresponsible} reads ATR-FTIR spectra exported as CSV files (Spectragryph
-format), normalises transmission to 100 \%, detects absorption peaks,
-assigns intensity labels (vs / s / m / w), and exports:
+\code{IRresponsible} reads ATR-FTIR spectra exported as CSV files from any
+IR software, normalises transmission to 100 \%, detects absorption peaks,
+assigns intensity labels (vs / s / m / w) and optional functional-group
+labels, and exports:
 \itemize{
-\item A \strong{formatted text file} (ν̃max, ATR, cm⁻¹) ready to paste into a
+\item A \strong{formatted text file} (v~max, ATR, cm-1) ready to paste into a
 manuscript or ESI.
 \item A \strong{verification PNG} showing all picked peaks colour-coded by intensity.
 }
+
+An optional \strong{consensus workflow} overlays many spectra and highlights
+the wavenumber bins that appear as peaks in a user-defined fraction of
+them -- useful for selecting which peaks to report from a compound series.
 
 All processing parameters are controlled through a single \code{\link[=ir_params]{ir_params()}}
 call, which validates inputs and can be passed to every function.
@@ -21,42 +26,61 @@ call, which validates inputs and can be passed to every function.
 
 \if{html}{\out{<div class="sourceCode r">}}\preformatted{library(IRresponsible)
 
-# 1. Adjust parameters if the defaults do not suit your instrument / compound
+# --- Step 1: adjust parameters if defaults don't suit your data ----------
 p <- ir_params(peak_m = 6, cutoff_vs = 18)
 
-# 2a. Single file — inspect before committing to a batch
+# --- Step 2a (optional): explore consensus peaks across a series ---------
+all_spec <- load_spectra("path/to/spectra/", params = p)
+freq     <- consensus_peaks(all_spec, min_fraction = 0.9)
+consensus_plot(all_spec, freq, interactive = TRUE)   # needs plotly
+
+# --- Step 2b: feed consensus peaks into the batch run -------------------
+# Only peaks that appear in >=90\% of spectra will be plotted and reported.
+# Pass NULL (or omit report_peaks) to report everything instead.
+p2 <- ir_params(peak_m = 6, report_peaks = consensus_to_wn(freq))
+batch_process("path/to/spectra/", params = p2)
+
+# --- Or: specify peaks manually -----------------------------------------
+p3 <- ir_params(report_peaks = c(2924, 1714, 1254), report_tolerance = 20)
+batch_process("path/to/spectra/", params = p3)
+
+# --- Step 2c: single file -- inspect before committing to a batch --------
 spec  <- read_ir("compound_A.csv", p)
 peaks <- pick_peaks(spec, p)
-ir_plot(spec, peaks, title = "Compound A")  # verify in the plot pane
-cat(format_peaks(peaks), "\\n")
-
-# 2b. Batch — process an entire folder
-batch_process("path/to/spectra/", params = p)
+ir_plot(spec, peaks, title = "Compound A")
+cat(format_peaks(peaks, p), "\\n")
 }\if{html}{\out{</div>}}
+}
+
+\subsection{CSV format options}{
+
+Use \code{\link[=ir_params]{ir_params()}} to match your instrument's export format:\tabular{ll}{
+   Software export style \tab Key params \cr
+   European decimal (\verb{,} = dec) \tab \code{number_format = "european"} (default), \code{csv_sep = ";"} \cr
+   English / standard \tab \code{number_format = "standard"}, \code{csv_sep = ","} or \code{"\\t"} \cr
+   Custom parser \tab \code{number_format = "custom"}, \code{number_parse_fn = myFn} \cr
+}
+
 }
 
 \subsection{Function overview}{\tabular{ll}{
    Function \tab Purpose \cr
    \code{\link[=ir_params]{ir_params()}} \tab Create / customise the parameter list \cr
-   \code{\link[=read_ir]{read_ir()}} \tab Read and normalise a Spectragryph CSV \cr
+   \code{\link[=read_ir]{read_ir()}} \tab Read and normalise a CSV spectrum \cr
    \code{\link[=find_peaks_ir]{find_peaks_ir()}} \tab Detect local minima in a transmission vector \cr
    \code{\link[=assign_intensity]{assign_intensity()}} \tab Assign vs / s / m / w labels per peak \cr
    \code{\link[=pick_peaks]{pick_peaks()}} \tab Filter and label significant peaks \cr
    \code{\link[=format_peaks]{format_peaks()}} \tab Format peak list as publication-ready text \cr
-   \code{\link[=ir_plot]{ir_plot()}} \tab ggplot2 verification plot \cr
+   \code{\link[=ir_plot]{ir_plot()}} \tab ggplot2 verification plot with circles \cr
    \code{\link[=process_file]{process_file()}} \tab Full pipeline for a single file \cr
    \code{\link[=batch_process]{batch_process()}} \tab Full pipeline for a whole folder \cr
+   \code{\link[=load_spectra]{load_spectra()}} \tab Load all CSVs in a folder into a long data frame \cr
+   \code{\link[=consensus_peaks]{consensus_peaks()}} \tab Find peaks shared across a spectrum series \cr
+   \code{\link[=consensus_plot]{consensus_plot()}} \tab Overlay plot with consensus regions highlighted \cr
+   \code{\link[=consensus_to_wn]{consensus_to_wn()}} \tab Extract consensus wavenumbers for use in \code{ir_params(report_peaks=)} \cr
 }
 
 }
-}
-\seealso{
-Useful links:
-\itemize{
-  \item \url{https://github.com/VJGeiger/IRresponsible}
-  \item Report bugs at \url{https://github.com/VJGeiger/IRresponsible/issues}
-}
-
 }
 \author{
 \strong{Maintainer}: Valentin Geiger \email{geiger@westbor.com} (\href{https://orcid.org/0000-0001-8794-2583}{ORCID})

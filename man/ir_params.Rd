@@ -6,15 +6,16 @@
 \usage{
 ir_params(
   peak_m = 5,
-  threshold_high_wn_mult = 1,
-  threshold_low_wn_mult = 1,
-  cutoff_vs = 20,
-  cutoff_s = 40,
-  cutoff_m = 65,
-  csv_sep = ";",
-  csv_skip = 2L,
-  col_wn = 1L,
-  col_tm = 2L
+  anchor_vs = 50,
+  anchor_s = 75,
+  anchor_m = 90,
+  clip_ceiling = 100,
+  baseline_drift_thr = 5,
+  smooth_span = 0.5,
+  ch_region_mult = 0.33,
+  assignment_table = .DEFAULT_ASSIGNMENT_TABLE,
+  report_peaks = NULL,
+  report_tolerance = 15
 )
 }
 \arguments{
@@ -23,53 +24,58 @@ absorption minimum is accepted only when all \code{peak_m} neighbouring points
 on \strong{both} sides have strictly higher transmission. Increase to suppress
 noise and shoulders; decrease to catch subtle features. Default \code{5}.}
 
-\item{threshold_high_wn_mult}{Numeric. Multiplier applied to the mean
-transmission of the region \strong{above} 2000 cm\eqn{^{-1}}. A peak is
-retained only when its transmission is below \verb{mean × multiplier}. Values
-below 1 are stricter (fewer peaks); above 1 are more permissive.
-Default \code{1.0}.}
+\item{anchor_vs}{Numeric. Transmission anchor point (\% T) for the
+\strong{vs} (very strong) label. The effective per-spectrum cutoff is
+\code{anchor_vs - 2 * diffcrit}, where \code{diffcrit = 100 - mean(spectrum$tm)}.
+Default \code{50}.}
 
-\item{threshold_low_wn_mult}{Same as above for the region \strong{below}
-2000 cm\eqn{^{-1}} (fingerprint region). Default \code{1.0}.}
+\item{anchor_s}{Numeric. Anchor point for \strong{s} (strong). Default \code{75}.}
 
-\item{cutoff_vs}{Numeric. Transmission (\%) below which a peak is labelled
-\strong{vs} (very strong). Default \code{20}.}
+\item{anchor_m}{Numeric. Anchor point for \strong{m} (medium). Peaks above the
+effective medium cutoff are labelled \strong{w} (weak). Default \code{90}.}
 
-\item{cutoff_s}{Numeric. Transmission (\%) below which a peak is labelled
-\strong{s} (strong). Must be greater than \code{cutoff_vs}. Default \code{40}.}
+\item{clip_ceiling}{Numeric. Transmission values above this are clipped
+before normalisation. Removes instrument artefact spikes. Default \code{100}.}
 
-\item{cutoff_m}{Numeric. Transmission (\%) below which a peak is labelled
-\strong{m} (medium). Must be greater than \code{cutoff_s}. Peaks at or above this
-value are labelled \strong{w} (weak). Default \code{65}.}
+\item{baseline_drift_thr}{Numeric. Minimum range of transmission (\% T) in
+the transparent regions required to trigger baseline correction. Spectra
+with an already-flat baseline are left untouched. Default \code{5}.}
 
-\item{csv_sep}{Character. Column separator in the input CSV.
-Default \code{";"} (Spectragryph default).}
+\item{smooth_span}{Numeric in (0, 1]. Smoothing parameter (\code{spar}) for
+\code{stats::smooth.spline} baseline fitting. Default \code{0.5}.}
 
-\item{csv_skip}{Integer. Number of header rows to discard at the top of
-each CSV. Default \code{2L}.}
+\item{ch_region_mult}{Numeric in (0, 1]. Looser significance multiplier for
+the C-H region (2800-3150 cm\eqn{^{-1}}). A peak there is retained when
+its transmission is below \code{crit + ch_region_mult * (100 - crit)}.
+Default \code{0.33}.}
 
-\item{col_wn}{Integer. Column index for wavenumber data. Default \code{1L}.}
+\item{assignment_table}{A \code{data.frame} with columns \code{wn_high}, \code{wn_low},
+and \code{label} for functional-group assignments. Pass \code{NULL} to disable.
+Default: the package built-in table from \verb{inst/extdata/}.}
 
-\item{col_tm}{Integer. Column index for transmission data. Default \code{2L}.}
+\item{report_peaks}{Numeric vector of wavenumbers (cm\eqn{^{-1}}) or
+\code{NULL} (default, report all peaks).}
+
+\item{report_tolerance}{Numeric. Half-window in cm\eqn{^{-1}} for matching
+detected peaks to \code{report_peaks}. Default \code{15}.}
 }
 \value{
-A named list of parameters suitable for passing to \code{\link[=read_ir]{read_ir()}},
-\code{\link[=pick_peaks]{pick_peaks()}}, \code{\link[=process_file]{process_file()}}, or \code{\link[=batch_process]{batch_process()}}.
+A named list of parameters.
 }
 \description{
-Returns a named list of all tunable settings used by IRresponsible
-functions. Modify individual arguments and pass the result to any function
-via its \code{params} argument. All inputs are validated on creation so mistakes
-surface immediately.
+Returns a named list of all tunable analysis settings. CSV format is
+auto-detected by \code{\link[=read_ir]{read_ir()}} and does not need to be
+configured here.
 }
 \examples{
-# Default parameters
 p <- ir_params()
+p <- ir_params(peak_m = 8, anchor_vs = 45)
+p <- ir_params(assignment_table = NULL)
 
-# Stricter peak detection, tighter intensity cutoffs
-p <- ir_params(peak_m = 8, cutoff_vs = 15, cutoff_s = 35, cutoff_m = 60)
-
-# Looser fingerprint threshold — useful when the baseline is high
-p <- ir_params(threshold_low_wn_mult = 1.2)
+\dontrun{
+freq <- consensus_peaks(load_spectra("spectra/"), min_fraction = 0.9)
+p    <- ir_params(report_peaks = consensus_to_wn(freq))
+batch_process("spectra/", params = p)
+}
 
 }

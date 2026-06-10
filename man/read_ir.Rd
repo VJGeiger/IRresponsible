@@ -2,34 +2,35 @@
 % Please edit documentation in R/read_ir.R
 \name{read_ir}
 \alias{read_ir}
-\title{Read and normalise an IR spectrum from a Spectragryph CSV}
+\title{Read, preprocess, and normalise an IR spectrum from a CSV file}
 \usage{
 read_ir(path, params = ir_params())
 }
 \arguments{
-\item{path}{Character. Full path to a CSV file exported from Spectragryph.}
+\item{path}{Character. Full path to a CSV file.}
 
-\item{params}{A parameter list from \code{\link[=ir_params]{ir_params()}}. The fields \code{csv_sep},
-\code{csv_skip}, \code{col_wn}, and \code{col_tm} are used here.}
+\item{params}{A parameter list from \code{\link[=ir_params]{ir_params()}}.}
 }
 \value{
-A \code{data.frame} with two numeric columns:
-\describe{
-\item{\code{wn}}{Wavenumber (cm\eqn{^{-1}}).}
-\item{\code{tm}}{Normalised transmission (\%), maximum value = 100.}
-}
+A \code{data.frame} with columns \code{wn} and \code{tm} (range 0-100).
 }
 \description{
-Parses the European number format written by Spectragryph (period as
-thousands separator, comma as decimal separator), discards the file header,
-and normalises the transmission axis so the highest point sits at exactly
-100 \%.
+Reads a two-column CSV and auto-detects the format: separator (comma,
+semicolon, or tab), number format (European or standard), and the number
+of non-data header lines (0-3). Then runs the preprocessing pipeline:
+}
+\details{
+\enumerate{
+\item \strong{Clip} values above \code{params$clip_ceiling}.
+\item \strong{Shift} minimum to 0 \%.
+\item \strong{Baseline correction} (only when baseline drift in transparent regions
+exceeds \code{params$baseline_drift_thr}).
+\item \strong{Rescale} maximum to 100 \%.
+}
 }
 \examples{
 \dontrun{
-spec <- read_ir("path/to/spectrum.csv")
-head(spec)
-plot(spec, type = "l", xlim = rev(range(spec$wn)))
+spec <- read_ir("spectrum.csv")
 }
 
 }

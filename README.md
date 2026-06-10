@@ -1,28 +1,22 @@
-# IRresponsible <img src="man/figures/logo.png" align="right" height="139"/>
+# IRresponsible
 
-<!-- badges: start -->
-<!-- badges: end -->
+**Automated ATR-FTIR peak picking, annotation, and publication formatting for R.**
 
-**IR Spectra Peak Picker and Formatter for Chemical Publications**
+## What it does
 
-`IRresponsible` reads ATR-FTIR spectra exported from
-[Spectragryph](https://www.effemm2.de/spectragryph/) as CSV files, normalises
-the transmission axis, detects absorption peaks, assigns intensity labels, and
-produces:
-
-- A **formatted text file** (ν̃max, ATR, cm⁻¹) ready to paste into a manuscript.
-- A **verification PNG** showing which peaks were picked and their intensity class.
-
-Batch processing of entire folders is fully supported.
+1. **Reads** CSV spectra from any IR software (configurable format)
+2. **Optionally overlays** a batch of spectra and highlights peaks shared across the series — useful for selecting which peaks to report from a compound class
+3. **Picks peaks** per spectrum with tunable sensitivity
+4. **Labels** each peak by intensity (vs / s / m / w) and optionally by functional group (O-H, C=O, C-H aliph, …)
+5. **Exports** a ready-to-paste publication string and a verification PNG per file
 
 ---
 
-## Installation
+## Install
 
 ```r
-# Development version from GitHub:
 # install.packages("remotes")
-remotes::install_github("yourname/IRresponsible")
+remotes::install_github("yourusername/IRresponsible")
 ```
 
 ---
@@ -32,86 +26,84 @@ remotes::install_github("yourname/IRresponsible")
 ```r
 library(IRresponsible)
 
-# --- Single file -----------------------------------------------------------
-spec  <- read_ir("compound_A.csv")
-peaks <- pick_peaks(spec)
+# 1. Set parameters
+p <- ir_params(peak_m = 6, cutoff_vs = 18)
 
-cat(format_peaks(peaks))
-#> ν̃max (ATR) / cm⁻¹: 3320 (s), 2956 (m), 2924 (m), 1714 (vs), 1254 (m), 698 (s).
+# 2. Explore consensus peaks across a compound series
+all_spec <- load_spectra("path/to/spectra/", params = p)
+freq     <- consensus_peaks(all_spec, min_fraction = 0.9)
+consensus_plot(all_spec, freq, interactive = TRUE)  # needs plotly
 
+# 3a. Feed consensus peaks into the batch run
+#     Only peaks present in >=90% of spectra are plotted and reported.
+#     Pass report_peaks = NULL (or omit it) to report all detected peaks.
+p2 <- ir_params(peak_m = 6, report_peaks = consensus_to_wn(freq))
+batch_process("path/to/spectra/", params = p2)
+
+# 3b. Or define the relevant peaks manually
+p3 <- ir_params(report_peaks = c(2924, 1714, 1254), report_tolerance = 20)
+batch_process("path/to/spectra/", params = p3)
+
+# 3c. Single file — check before batch
+spec  <- read_ir("compound_A.csv", p)
+peaks <- pick_peaks(spec, p)
 ir_plot(spec, peaks, title = "Compound A")
-
-# --- Batch -----------------------------------------------------------------
-batch_process("path/to/spectra/")
-# Writes *_IRpeaks.txt and *_IRpeaks.png into path/to/spectra/IR_output/
+cat(format_peaks(peaks, p), "\n")
 ```
 
 ---
 
-## Tuning parameters
+## CSV format options
 
-All settings live in `ir_params()`. Copy, modify, and pass to any function:
+`ir_params()` supports any CSV layout your software produces:
+
+| Export style | Parameters |
+|---|---|
+| European decimal (`,` = decimal, `.` = thousands) | `number_format = "european"` (default), `csv_sep = ";"` |
+| English / standard (`"1234.56"`) | `number_format = "standard"`, adjust `csv_sep` |
+| Custom / other | `number_format = "custom"`, `number_parse_fn = myFn` |
+
+Skip rows and select columns with `csv_skip`, `col_wn`, `col_tm`.
+
+---
+
+## Functional-group assignment
+
+By default each peak is labelled with a common group (e.g. `C=O str (ester/acid)`). Supply your own table or disable:
 
 ```r
-p <- ir_params(
-  peak_m                 = 8,    # stricter: fewer, more prominent peaks
-  threshold_low_wn_mult  = 0.9,  # tighter fingerprint region
-  cutoff_vs              = 15,   # very strong only below 15 % T
-  cutoff_s               = 35,
-  cutoff_m               = 60
-)
+# Disable
+p <- ir_params(assignment_table = NULL)
 
-batch_process("path/to/spectra/", params = p)
+# Custom table
+my_tbl <- data.frame(
+  wn_high = c(3700, 1750),
+  wn_low  = c(3200, 1680),
+  label   = c("O-H", "C=O"),
+  stringsAsFactors = FALSE
+)
+p <- ir_params(assignment_table = my_tbl)
 ```
 
-### Parameter reference
-
-| Parameter | Default | Effect |
-|---|---|---|
-| `peak_m` | `5` | Half-window for peak detection. ↑ → fewer, sharper peaks. |
-| `threshold_high_wn_mult` | `1.0` | Mean multiplier for region > 2000 cm⁻¹. |
-| `threshold_low_wn_mult` | `1.0` | Mean multiplier for region < 2000 cm⁻¹. |
-| `cutoff_vs` | `20` | % T below which → **vs**. |
-| `cutoff_s` | `40` | % T below which → **s**. |
-| `cutoff_m` | `65` | % T below which → **m**. Above → **w**. |
-| `csv_sep` | `";"` | Column separator in input CSV. |
-| `csv_skip` | `2` | Header rows to discard (Spectragryph default). |
-
 ---
 
-## Input format
+## Output
 
-Spectragryph CSV files with:
-- European number format (`.` as thousands separator, `,` as decimal).
-- Two header rows (skipped automatically).
-- Column 1: wavenumber (cm⁻¹), Column 2: transmission (%).
+For each file `batch_process()` writes to `IR_output/` (or your chosen folder):
 
----
-
-## Intensity classification
-
-| Label | Meaning | Default range |
-|---|---|---|
-| vs | very strong | < 20 % T |
-| s | strong | 20–40 % T |
-| m | medium | 40–65 % T |
-| w | weak | ≥ 65 % T |
-
-All cutoffs adjustable via `ir_params()`.
+- `<stem>_IRpeaks.txt` — ready to paste into a manuscript  
+  e.g. `ν̃max (ATR) / cm⁻¹: 3320 (s, O-H str (H-bond)), 1714 (vs, C=O str (ester/acid)), 698 (s).`
+- `<stem>_IRpeaks.png` — verification plot with circles colour-coded by intensity
 
 ---
 
 ## Dependencies
 
-- **ggplot2** — verification plots only.
-- Base R handles everything else.
+**Required:** `ggplot2`  
+**Optional:** `plotly` (for `consensus_plot(interactive = TRUE)`)
 
 ---
 
-## Development
+## License
 
-```r
-devtools::document()  # regenerate documentation from roxygen2 tags
-devtools::test()      # run the test suite
-devtools::check()     # full R CMD check
-```
+MIT

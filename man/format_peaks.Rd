@@ -4,11 +4,15 @@
 \alias{format_peaks}
 \title{Format a peak list as publication-ready text}
 \usage{
-format_peaks(peaks)
+format_peaks(peaks, params = ir_params())
 }
 \arguments{
 \item{peaks}{A \code{data.frame} with columns \code{wn}, \code{tm}, and \code{intensity}, as
 returned by \code{\link[=pick_peaks]{pick_peaks()}}.}
+
+\item{params}{A parameter list from \code{\link[=ir_params]{ir_params()}}. The field
+\code{assignment_table} is used here; pass \code{ir_params(assignment_table = NULL)}
+to suppress functional-group labels.}
 }
 \value{
 A single character string ready to paste into a manuscript or ESI.
@@ -18,8 +22,18 @@ Produces the standard IR reporting string used in journals such as
 \emph{Organic Letters}, \emph{JACS}, and \emph{Angewandte Chemie}:
 }
 \details{
-\if{html}{\out{<div class="sourceCode">}}\preformatted{ν̃max (ATR) / cm⁻¹: 3320 (s), 2956 (m), 1714 (vs), 1254 (m), 698 (s).
+\if{html}{\out{<div class="sourceCode">}}\preformatted{v~max (ATR) / cm-1: 3320 (s), 2956 (m), 1714 (vs), 1254 (m), 698 (s).
 }\if{html}{\out{</div>}}
+
+When a functional-group assignment table is supplied via \code{params}, each
+peak entry is extended with the matched label:
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{v~max (ATR) / cm-1: 3320 (s, O-H str (free)), 1714 (vs, C=O str (ester/acid)).
+}\if{html}{\out{</div>}}
+
+The actual output string uses the correct Unicode characters
+(\code{\\u03bd\\u0303} for the tilde-nu symbol and \code{\\u207b\\u00b9}
+for the superscript minus-one) and is ready to paste into a manuscript.
 
 Peaks are listed in \strong{decreasing} wavenumber order (as returned by
 \code{\link[=pick_peaks]{pick_peaks()}}). The final entry is followed by a full stop.
@@ -32,5 +46,9 @@ peaks <- data.frame(
   stringsAsFactors = FALSE
 )
 cat(format_peaks(peaks), "\n")
+
+# With functional-group labels (default)
+p <- ir_params()
+cat(format_peaks(peaks, params = p), "\n")
 
 }

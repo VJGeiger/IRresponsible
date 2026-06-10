@@ -7,26 +7,18 @@
 find_peaks_ir(x, m = ir_params()$peak_m)
 }
 \arguments{
-\item{x}{Numeric vector of transmission values, as in the \code{tm} column
-returned by \code{\link[=read_ir]{read_ir()}}.}
+\item{x}{Numeric vector of transmission values.}
 
-\item{m}{Integer half-window size. All \code{m} points immediately to the left
-\strong{and} right of a candidate must be strictly greater. Larger values
-suppress noise peaks and shallow shoulders; smaller values catch subtle
-features. Defaults to \code{ir_params()$peak_m} (= 5).}
+\item{m}{Integer half-window size. Default \code{ir_params()$peak_m}.}
 }
 \value{
 Integer vector of indices into \code{x} at local minima.
-Returns \code{integer(0)} if no minima are found.
 }
 \description{
-A point is accepted as a local minimum (i.e. an absorption peak) when all
-\code{m} neighbouring points on each side have strictly higher transmission.
-This is equivalent to finding local maxima in absorbance without converting
-the data.
+A point is accepted as a local minimum (absorption peak) when all \code{m}
+neighbouring points on each side have strictly higher transmission.
 }
 \examples{
-# Three clear dips at positions 3, 7, and 11
 x <- c(100, 90, 70, 90, 100, 95, 40, 95, 100, 88, 60, 88, 100)
 find_peaks_ir(x, m = 2)
 
