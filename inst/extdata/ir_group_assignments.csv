@@ -1,0 +1,14 @@
+# Functional group assignment table for IRresponsible
+# Intentionally sparse -- covers only unambiguous diagnostic bands.
+# Add rows for your compound class before running a batch.
+# Regions may overlap; all matching labels are reported.
+# Columns: wn_high, wn_low, label
+wn_high,wn_low,label
+3550,3200,O-H
+3700,3550,O-H
+3500,3300,N-H
+3000,2850,C-H
+2260,2100,nitrile
+1850,1650,C=O
+1680,1620,C=C
+1620,1480,C=C
