@@ -40,6 +40,7 @@
 #' @importFrom ggplot2 ggplot aes geom_line geom_point geom_text
 #' @importFrom ggplot2 scale_colour_manual scale_x_reverse scale_y_continuous
 #' @importFrom ggplot2 labs theme_bw theme element_blank ggsave
+#' @importFrom rlang .data
 #' @export
 ir_plot <- function(spec, peaks,
                     title    = "",
@@ -64,11 +65,11 @@ ir_plot <- function(spec, peaks,
 
   label_drop <- abs(diff(tm_range)) * 0.04
 
-  ggplot(spec, aes(x = wn, y = tm)) +
+  ggplot(spec, aes(x = .data$wn, y = .data$tm)) +
     geom_line(colour = "#333333", linewidth = 0.6) +
     geom_point(
       data   = peaks,
-      aes(x = wn, y = tm, colour = intensity),
+      aes(x = .data$wn, y = .data$tm, colour = .data$intensity),
       shape  = 21,
       size   = 4,
       stroke = 1.3,
@@ -76,7 +77,7 @@ ir_plot <- function(spec, peaks,
     ) +
     geom_text(
       data   = peaks,
-      aes(x = wn, y = tm - label_drop, label = round(wn)),
+      aes(x = .data$wn, y = .data$tm - label_drop, label = round(.data$wn)),
       size   = 2.7,
       angle  = 90,
       hjust  = 1,

@@ -1,85 +1,105 @@
 #' Create a parameter list for IRresponsible
 #'
-#' Returns a named list of all tunable settings used by IRresponsible
-#' functions. Modify individual arguments and pass the result to any function
-#' via its `params` argument. All inputs are validated on creation so mistakes
-#' surface immediately.
+#' Returns a named list of all tunable analysis settings. CSV format is
+#' auto-detected by [IRresponsible::read_ir()] and does not need to be
+#' configured here.
 #'
 #' @param peak_m Integer. Half-window size for peak detection. A candidate
 #'   absorption minimum is accepted only when all `peak_m` neighbouring points
 #'   on **both** sides have strictly higher transmission. Increase to suppress
 #'   noise and shoulders; decrease to catch subtle features. Default `5`.
-#' @param threshold_high_wn_mult Numeric. Multiplier applied to the mean
-#'   transmission of the region **above** 2000 cm\eqn{^{-1}}. A peak is
-#'   retained only when its transmission is below `mean × multiplier`. Values
-#'   below 1 are stricter (fewer peaks); above 1 are more permissive.
-#'   Default `1.0`.
-#' @param threshold_low_wn_mult  Same as above for the region **below**
-#'   2000 cm\eqn{^{-1}} (fingerprint region). Default `1.0`.
-#' @param cutoff_vs Numeric. Transmission (%) below which a peak is labelled
-#'   **vs** (very strong). Default `20`.
-#' @param cutoff_s  Numeric. Transmission (%) below which a peak is labelled
-#'   **s** (strong). Must be greater than `cutoff_vs`. Default `40`.
-#' @param cutoff_m  Numeric. Transmission (%) below which a peak is labelled
-#'   **m** (medium). Must be greater than `cutoff_s`. Peaks at or above this
-#'   value are labelled **w** (weak). Default `65`.
-#' @param csv_sep   Character. Column separator in the input CSV.
-#'   Default `";"` (Spectragryph default).
-#' @param csv_skip  Integer. Number of header rows to discard at the top of
-#'   each CSV. Default `2L`.
-#' @param col_wn    Integer. Column index for wavenumber data. Default `1L`.
-#' @param col_tm    Integer. Column index for transmission data. Default `2L`.
+#' @param anchor_vs Numeric. Transmission anchor point (% T) for the
+#'   **vs** (very strong) label. The effective per-spectrum cutoff is
+#'   `anchor_vs - 2 * diffcrit`, where `diffcrit = 100 - mean(spectrum$tm)`.
+#'   Default `50`.
+#' @param anchor_s  Numeric. Anchor point for **s** (strong). Default `75`.
+#' @param anchor_m  Numeric. Anchor point for **m** (medium). Peaks above the
+#'   effective medium cutoff are labelled **w** (weak). Default `90`.
+#' @param clip_ceiling Numeric. Transmission values above this are clipped
+#'   before normalisation. Removes instrument artefact spikes. Default `100`.
+#' @param baseline_drift_thr Numeric. Minimum range of transmission (% T) in
+#'   the transparent regions required to trigger baseline correction. Spectra
+#'   with an already-flat baseline are left untouched. Default `5`.
+#' @param smooth_span Numeric in (0, 1]. Smoothing parameter (`spar`) for
+#'   `stats::smooth.spline` baseline fitting. Default `0.5`.
+#' @param ch_region_mult Numeric in (0, 1]. Looser significance multiplier for
+#'   the C-H region (2800-3150 cm\eqn{^{-1}}). A peak there is retained when
+#'   its transmission is below `crit + ch_region_mult * (100 - crit)`.
+#'   Default `0.33`.
+#' @param assignment_table A `data.frame` with columns `wn_high`, `wn_low`,
+#'   and `label` for functional-group assignments. Pass `NULL` to disable.
+#'   Default: the package built-in table from `inst/extdata/`.
+#' @param report_peaks Numeric vector of wavenumbers (cm\eqn{^{-1}}) or
+#'   `NULL` (default, report all peaks).
+#' @param report_tolerance Numeric. Half-window in cm\eqn{^{-1}} for matching
+#'   detected peaks to `report_peaks`. Default `15`.
 #'
-#' @return A named list of parameters suitable for passing to [IRresponsible::read_ir()],
-#'   [IRresponsible::pick_peaks()], [IRresponsible::process_file()], or [IRresponsible::batch_process()].
+#' @return A named list of parameters.
 #'
 #' @examples
-#' # Default parameters
 #' p <- ir_params()
+#' p <- ir_params(peak_m = 8, anchor_vs = 45)
+#' p <- ir_params(assignment_table = NULL)
 #'
-#' # Stricter peak detection, tighter intensity cutoffs
-#' p <- ir_params(peak_m = 8, cutoff_vs = 15, cutoff_s = 35, cutoff_m = 60)
-#'
-#' # Looser fingerprint threshold — useful when the baseline is high
-#' p <- ir_params(threshold_low_wn_mult = 1.2)
+#' \dontrun{
+#' freq <- consensus_peaks(load_spectra("spectra/"), min_fraction = 0.9)
+#' p    <- ir_params(report_peaks = consensus_to_wn(freq))
+#' batch_process("spectra/", params = p)
+#' }
 #'
 #' @export
 ir_params <- function(
-    peak_m                 = 5,
-    threshold_high_wn_mult = 1.0,
-    threshold_low_wn_mult  = 1.0,
-    cutoff_vs              = 20,
-    cutoff_s               = 40,
-    cutoff_m               = 65,
-    csv_sep                = ";",
-    csv_skip               = 2L,
-    col_wn                 = 1L,
-    col_tm                 = 2L
+    peak_m               = 5,
+    anchor_vs            = 50,
+    anchor_s             = 75,
+    anchor_m             = 90,
+    clip_ceiling         = 100,
+    baseline_drift_thr   = 5,
+    smooth_span          = 0.5,
+    ch_region_mult       = 0.33,
+    assignment_table     = .default_assignment_table,
+    report_peaks         = NULL,
+    report_tolerance     = 15
 ) {
   stopifnot(
-    "peak_m must be a positive integer"           = peak_m >= 1,
-    "threshold_high_wn_mult must be positive"     = threshold_high_wn_mult > 0,
-    "threshold_low_wn_mult must be positive"      = threshold_low_wn_mult  > 0,
-    "cutoff_vs must be in (0, 100)"               = cutoff_vs > 0  & cutoff_vs < 100,
-    "cutoff_s must be > cutoff_vs"                = cutoff_s  > cutoff_vs,
-    "cutoff_m must be > cutoff_s"                 = cutoff_m  > cutoff_s,
-    "cutoff_m must be < 100"                      = cutoff_m  < 100,
-    "csv_skip must be a non-negative integer"     = csv_skip  >= 0,
-    "col_wn must be a positive integer"           = col_wn    >= 1,
-    "col_tm must be a positive integer"           = col_tm    >= 1,
-    "col_wn and col_tm must differ"               = col_wn    != col_tm
+    "peak_m must be a positive integer"        = peak_m >= 1,
+    "anchor_vs must be in (0, 100)"            = anchor_vs > 0  & anchor_vs < 100,
+    "anchor_s must be > anchor_vs"             = anchor_s  > anchor_vs,
+    "anchor_m must be > anchor_s"              = anchor_m  > anchor_s,
+    "anchor_m must be < 100"                   = anchor_m  < 100,
+    "clip_ceiling must be >= 100"              = clip_ceiling >= 100,
+    "baseline_drift_thr must be positive"      = baseline_drift_thr > 0,
+    "smooth_span must be in (0, 1]"            = smooth_span > 0 & smooth_span <= 1,
+    "ch_region_mult must be in (0, 1]"         = ch_region_mult > 0 & ch_region_mult <= 1
   )
 
+  if (!is.null(assignment_table)) {
+    stopifnot(
+      "assignment_table must be a data.frame" = is.data.frame(assignment_table),
+      "assignment_table needs columns wn_high, wn_low, label" =
+        all(c("wn_high", "wn_low", "label") %in% names(assignment_table))
+    )
+  }
+
+  if (!is.null(report_peaks))
+    stopifnot(
+      "report_peaks must be a numeric vector"     = is.numeric(report_peaks),
+      "report_peaks must have at least one value" = length(report_peaks) >= 1L
+    )
+
+  stopifnot("report_tolerance must be a positive number" = report_tolerance > 0)
+
   list(
-    peak_m                 = as.integer(peak_m),
-    threshold_high_wn_mult = threshold_high_wn_mult,
-    threshold_low_wn_mult  = threshold_low_wn_mult,
-    cutoff_vs              = cutoff_vs,
-    cutoff_s               = cutoff_s,
-    cutoff_m               = cutoff_m,
-    csv_sep                = csv_sep,
-    csv_skip               = as.integer(csv_skip),
-    col_wn                 = as.integer(col_wn),
-    col_tm                 = as.integer(col_tm)
+    peak_m             = as.integer(peak_m),
+    anchor_vs          = anchor_vs,
+    anchor_s           = anchor_s,
+    anchor_m           = anchor_m,
+    clip_ceiling       = clip_ceiling,
+    baseline_drift_thr = baseline_drift_thr,
+    smooth_span        = smooth_span,
+    ch_region_mult     = ch_region_mult,
+    assignment_table   = assignment_table,
+    report_peaks       = report_peaks,
+    report_tolerance   = report_tolerance
   )
 }

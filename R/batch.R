@@ -6,8 +6,8 @@
 #' [IRresponsible::batch_process()], but can also be used interactively for one-off files.
 #'
 #' Output file names are derived from the input file stem:
-#' - `<stem>_IRpeaks.txt` — publication-ready peak string.
-#' - `<stem>_IRpeaks.png` — verification plot (if `save_png = TRUE`).
+#' - `<stem>_IRpeaks.txt` -- publication-ready peak string.
+#' - `<stem>_IRpeaks.png` -- verification plot (if `save_png = TRUE`).
 #'
 #' @param in_path  Character. Full path to the input CSV.
 #' @param out_dir  Character. Directory to write outputs into. Created
@@ -45,11 +45,19 @@ process_file <- function(in_path, out_dir,
   peaks <- pick_peaks(spec, params)
 
   if (nrow(peaks) == 0L) {
-    warning(
-      "No peaks found in '", stem, "'.\n",
-      "  Try: increasing threshold_*_wn_mult, decreasing peak_m, ",
-      "or adjusting cutoff_* in ir_params()."
-    )
+    hint <- if (!is.null(params$report_peaks))
+      paste0(
+        "  No detected peaks fell within report_tolerance (",
+        params$report_tolerance, " cm-1) of report_peaks.\n",
+        "  Try widening report_tolerance or check that report_peaks",
+        " wavenumbers are correct."
+      )
+    else
+      paste0(
+        "  Try: increasing threshold_*_wn_mult, decreasing peak_m, ",
+        "or adjusting cutoff_* in ir_params()."
+      )
+    warning("No peaks to report in '", stem, "'.\n", hint)
     return(invisible(NULL))
   }
 
@@ -120,16 +128,18 @@ process_file <- function(in_path, out_dir,
 #'
 #' @export
 batch_process <- function(in_dir,
-                          out_dir  = file.path(in_dir, "IR_output"),
-                          params   = ir_params(),
-                          save_png = TRUE,
-                          pattern  = "\\.csv$",
-                          verbose  = TRUE) {
+                          out_dir   = file.path(in_dir, "IR_output"),
+                          params    = ir_params(),
+                          save_png  = TRUE,
+                          pattern   = "\\.csv$",
+                          recursive = TRUE,
+                          verbose   = TRUE) {
 
   files <- list.files(in_dir,
-                      pattern    = pattern,
-                      full.names = TRUE,
-                      ignore.case = TRUE)
+                      pattern     = pattern,
+                      full.names  = TRUE,
+                      ignore.case = TRUE,
+                      recursive   = recursive)
 
   if (length(files) == 0L)
     stop("No CSV files found in: ", in_dir)
