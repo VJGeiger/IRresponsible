@@ -101,7 +101,7 @@ ir_params <- function(
     ch_region_mult     = ch_region_mult,
     assignment_table   = assignment_table,
     report_peaks       = report_peaks,
-    report_tolerance   = report_tolerance,roxy
+    report_tolerance   = report_tolerance,
     correct_baseline   = correct_baseline
   )
 }
