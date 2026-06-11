@@ -7,7 +7,7 @@
 #' 1. **Clip** values above `params$clip_ceiling`.
 #' 2. **Shift** maximum to 100% by subtracting an offset from the whole spectrum.
 #' 3. **Baseline correction** (only when baseline drift in transparent regions
-#'    exceeds `params$baseline_drift_thr`).
+#'    exceeds `params$baseline_drift_thr`). THIS IS STILL EXPERIMENTAL
 #'
 #' @param path   Character. Full path to a CSV file.
 #' @param params A parameter list from [IRresponsible::ir_params()].
@@ -64,7 +64,10 @@ read_ir <- function(path, params = ir_params()) {
       "  Detected sep = '", sep, "', skip = ", skip, ".\n",
       "  If incorrect, the file format may be unusual."
     )
-
+  
+  # Auto-scale: if transmission is in 0-1 range, convert to percentage
+  if (max(tm, na.rm = TRUE) < 2) tm <- tm * 100
+  
   # ----Preprocessing--------------------------------------------------------
 
   # Step 1: clip artefact spikes
@@ -77,31 +80,33 @@ read_ir <- function(path, params = ir_params()) {
   offset    <- highest3_mean - 100
   if (offset > 0) tm <- tm - offset
 
-  # Step 3: optional baseline correction
+  # Step 3: optional baseline slope correction
+  # Only correct when there is a genuine slope across the spectrum, not just
+  # noise variance. Slope is measured as the difference between spline
+  # predictions at the lowest and highest transparent-region wavenumbers.
   transparent <- (wn < 700) | (wn > 1850 & wn < 2100) |
-                 (wn > 2200 & wn < 2700) | (wn > 3700)
+    (wn > 2200 & wn < 2700) | (wn > 3700)
   n_pts <- sum(transparent, na.rm = TRUE)
-
-  if (n_pts >= 20L) {
+  
+  if (params$correct_baseline && n_pts >= 20L) {
     tm_transp <- tm[transparent]
-    drift     <- max(tm_transp, na.rm = TRUE) - min(tm_transp, na.rm = TRUE)
-
-    if (drift > params$baseline_drift_thr) {
-      baseline <- tryCatch({
-        fit  <- smooth.spline(wn[transparent], tm_transp,
-                              spar = params$smooth_span)
-        pred <- predict(fit, wn)$y
-        pmax(pred, 0)
-      }, error = function(e) {
-        warning("Baseline spline failed (", conditionMessage(e),
-                "); skipping.")
-        rep(0, length(tm))
-      })
-      tm <- tm - baseline
+    wn_transp <- wn[transparent]
+    
+    # Fit a simple linear trend through transparent regions
+    lin_fit     <- lm(tm_transp ~ wn_transp)
+    slope       <- coef(lin_fit)[2]
+    # How much does the linear baseline drift across the full spectral range?
+    wn_range    <- max(wn) - min(wn)
+    linear_drift <- abs(slope * wn_range)
+    
+    if (linear_drift > params$baseline_drift_thr) {
+      # Subtract only the linear component
+      baseline <- coef(lin_fit)[1] + coef(lin_fit)[2] * wn
+      tm       <- tm - (baseline - mean(baseline))
       tm[tm < 0] <- 0
     }
   }
-
+  
   data.frame(wn = wn, tm = tm)
 }
 
