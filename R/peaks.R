@@ -4,7 +4,8 @@
 #' neighbouring points on each side have strictly higher transmission.
 #'
 #' @param x Numeric vector of transmission values.
-#' @param m Integer half-window size. Default `ir_params()$peak_m`.
+#' @param m Integer. Number of neighbouring points on each side that must have
+#'   strictly higher transmission for a point to qualify as a peak. Default `5`.
 #'
 #' @return Integer vector of indices into `x` at local minima.
 #'
@@ -39,7 +40,7 @@ find_peaks_ir <- function(x, m = ir_params()$peak_m) {
 #' Assign intensity labels to absorption peaks
 #'
 #' Uses the spectrum mean to compute a per-spectrum correction factor
-#' `diffcrit = 100 - mean(spec_tm)`, then applies it to the anchor points:
+#' `diffcrit = median(spec_tm) - mean(spec_tm)`, then applies it to the anchor points:
 #'
 #' | Label | Effective cutoff              |
 #' |-------|-------------------------------|
@@ -67,14 +68,14 @@ find_peaks_ir <- function(x, m = ir_params()$peak_m) {
 #' @export
 assign_intensity <- function(tm, spec_tm, params = ir_params()) {
   stopifnot(
-    "tm must be numeric"      = is.numeric(tm),
+    "tm (transmission) must be numeric"      = is.numeric(tm),
     "spec_tm must be numeric" = is.numeric(spec_tm)
   )
-  crit     <- mean(spec_tm, na.rm = TRUE)
-  diffcrit <- 100 - crit
-  thr_vs   <- params$anchor_vs - 2 * diffcrit
-  thr_s    <- params$anchor_s  - 2 * diffcrit
-  thr_m    <- params$anchor_m  - 2 * diffcrit
+  
+  diffcrit <- median(spec_tm, na.rm = TRUE) - mean(spec_tm, na.rm = TRUE)
+  thr_vs   <- params$anchor_vs - 2 * diffcrit # 25%
+  thr_s    <- params$anchor_s  - 2 * diffcrit # 50%
+  thr_m    <- params$anchor_m  - 2 * diffcrit # 75%
   ifelse(tm < thr_vs, "vs",
     ifelse(tm < thr_s, "s",
       ifelse(tm < thr_m, "m", "w")))
