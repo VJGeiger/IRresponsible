@@ -11,10 +11,10 @@
 #' @param anchor_vs Numeric. Transmission anchor point (% T) for the
 #'   **vs** (very strong) label. The effective per-spectrum cutoff is
 #'   `anchor_vs - 2 * diffcrit`, where `diffcrit = 100 - mean(spectrum$tm)`.
-#'   Default `50`.
-#' @param anchor_s  Numeric. Anchor point for **s** (strong). Default `75`.
+#'   Default `25`.
+#' @param anchor_s  Numeric. Anchor point for **s** (strong). Default `50`.
 #' @param anchor_m  Numeric. Anchor point for **m** (medium). Peaks above the
-#'   effective medium cutoff are labelled **w** (weak). Default `90`.
+#'   effective medium cutoff are labelled **w** (weak). Default `75`.
 #' @param clip_ceiling Numeric. Transmission values above this are clipped
 #'   before normalisation. Removes instrument artefact spikes. Default `100`.
 #' @param baseline_drift_thr Numeric. Minimum range of transmission (% T) in
@@ -49,17 +49,18 @@
 #'
 #' @export
 ir_params <- function(
-    peak_m               = 5,
-    anchor_vs            = 50,
-    anchor_s             = 75,
-    anchor_m             = 90,
-    clip_ceiling         = 100,
+    peak_m               = 5, # sets a noise cut-off
+    anchor_vs            = 25,# multiplied with the diffcrit which is spectrum specific
+    anchor_s             = 50,# same as achor_vs
+    anchor_m             = 75,# same as achor_vs
+    clip_ceiling         = 100, # values above are usually shifted
     baseline_drift_thr   = 5,
     smooth_span          = 0.5,
     ch_region_mult       = 0.33,
     assignment_table     = .default_assignment_table,
     report_peaks         = NULL,
-    report_tolerance     = 15
+    report_tolerance     = 15,
+    correct_baseline = FALSE
 ) {
   stopifnot(
     "peak_m must be a positive integer"        = peak_m >= 1,
@@ -100,6 +101,7 @@ ir_params <- function(
     ch_region_mult     = ch_region_mult,
     assignment_table   = assignment_table,
     report_peaks       = report_peaks,
-    report_tolerance   = report_tolerance
+    report_tolerance   = report_tolerance,roxy
+    correct_baseline   = correct_baseline
   )
 }
