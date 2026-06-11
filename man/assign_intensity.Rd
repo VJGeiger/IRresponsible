@@ -19,7 +19,7 @@ Character vector of the same length as \code{tm}.
 }
 \description{
 Uses the spectrum mean to compute a per-spectrum correction factor
-\code{diffcrit = 100 - mean(spec_tm)}, then applies it to the anchor points:
+\code{diffcrit = median(spec_tm) - mean(spec_tm)}, then applies it to the anchor points:
 }
 \details{
 \tabular{ll}{

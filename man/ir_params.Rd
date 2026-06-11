@@ -6,16 +6,17 @@
 \usage{
 ir_params(
   peak_m = 5,
-  anchor_vs = 50,
-  anchor_s = 75,
-  anchor_m = 90,
+  anchor_vs = 25,
+  anchor_s = 50,
+  anchor_m = 75,
   clip_ceiling = 100,
   baseline_drift_thr = 5,
   smooth_span = 0.5,
   ch_region_mult = 0.33,
-  assignment_table = .DEFAULT_ASSIGNMENT_TABLE,
+  assignment_table = .default_assignment_table,
   report_peaks = NULL,
-  report_tolerance = 15
+  report_tolerance = 15,
+  correct_baseline = FALSE
 )
 }
 \arguments{
@@ -27,12 +28,12 @@ noise and shoulders; decrease to catch subtle features. Default \code{5}.}
 \item{anchor_vs}{Numeric. Transmission anchor point (\% T) for the
 \strong{vs} (very strong) label. The effective per-spectrum cutoff is
 \code{anchor_vs - 2 * diffcrit}, where \code{diffcrit = 100 - mean(spectrum$tm)}.
-Default \code{50}.}
+Default \code{25}.}
 
-\item{anchor_s}{Numeric. Anchor point for \strong{s} (strong). Default \code{75}.}
+\item{anchor_s}{Numeric. Anchor point for \strong{s} (strong). Default \code{50}.}
 
 \item{anchor_m}{Numeric. Anchor point for \strong{m} (medium). Peaks above the
-effective medium cutoff are labelled \strong{w} (weak). Default \code{90}.}
+effective medium cutoff are labelled \strong{w} (weak). Default \code{75}.}
 
 \item{clip_ceiling}{Numeric. Transmission values above this are clipped
 before normalisation. Removes instrument artefact spikes. Default \code{100}.}

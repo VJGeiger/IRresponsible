@@ -42,7 +42,7 @@ calls before saving.
 spec  <- read_ir("spectrum.csv")
 peaks <- pick_peaks(spec)
 
-# Interactive preview
+# Plot
 ir_plot(spec, peaks, title = "Compound A")
 
 # Save with custom dimensions

@@ -25,29 +25,26 @@ value used in \code{\link[=consensus_peaks]{consensus_peaks()}}. Default \code{1
 \code{c(4000, 500)}.}
 
 \item{show_all}{Logical. When \code{FALSE} (default) only consensus bins
-(\code{freq$consensus == TRUE}) are highlighted. When \code{TRUE} all bins are
-shown with their frequency-scaled fill.}
+are highlighted. When \code{TRUE} all bins are shown scaled by frequency.}
 
-\item{interactive}{Logical. When \code{TRUE} the plot is converted with
-\code{plotly::ggplotly()} for interactive inspection. Requires the \strong{plotly}
-package. Default \code{FALSE}.}
+\item{interactive}{Logical. When \code{TRUE} wraps the plot with
+\code{plotly::ggplotly()}. Requires the \pkg{plotly} package. Default \code{FALSE}.}
 }
 \value{
 A \code{ggplot} object (or a \code{plotly} object when \code{interactive = TRUE}).
 }
 \description{
-Draws all spectra as grey lines and colours the background of consensus
-wavenumber bins on a red gradient according to how many spectra share that
-peak. Useful for visually selecting which peaks to report before running the
-automated batch pipeline.
+Draws all spectra as grey lines with consensus wavenumber bins highlighted
+as coloured tiles. The tile colour encodes how many spectra share a peak
+in that bin. Directly mirrors the original \code{highlight_minima} approach:
+frequency is merged back onto the full spectral data so tiles sit on the
+spectrum line rather than as a separate background layer.
 }
 \examples{
 \dontrun{
 all_spec <- load_spectra("path/to/spectra/")
 freq     <- consensus_peaks(all_spec, min_fraction = 0.8)
 consensus_plot(all_spec, freq)
-
-# Interactive version for parameter tuning
 consensus_plot(all_spec, freq, interactive = TRUE)
 }
 

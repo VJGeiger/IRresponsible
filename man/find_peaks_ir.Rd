@@ -9,7 +9,8 @@ find_peaks_ir(x, m = ir_params()$peak_m)
 \arguments{
 \item{x}{Numeric vector of transmission values.}
 
-\item{m}{Integer half-window size. Default \code{ir_params()$peak_m}.}
+\item{m}{Integer. Number of neighbouring points on each side that must have
+strictly higher transmission for a point to qualify as a peak. Default \code{5}.}
 }
 \value{
 Integer vector of indices into \code{x} at local minima.

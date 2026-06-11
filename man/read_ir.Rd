@@ -22,10 +22,9 @@ of non-data header lines (0-3). Then runs the preprocessing pipeline:
 \details{
 \enumerate{
 \item \strong{Clip} values above \code{params$clip_ceiling}.
-\item \strong{Shift} minimum to 0 \%.
+\item \strong{Shift} maximum to 100\% by subtracting an offset from the whole spectrum.
 \item \strong{Baseline correction} (only when baseline drift in transparent regions
-exceeds \code{params$baseline_drift_thr}).
-\item \strong{Rescale} maximum to 100 \%.
+exceeds \code{params$baseline_drift_thr}). THIS IS STILL EXPERIMENTAL
 }
 }
 \examples{
