@@ -1,8 +1,13 @@
 # IRresponsible
+[![Lifecycle: experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
+[![R-CMD-check](https://github.com/VJGeiger/IRresponsible/actions/workflows/r.yml/badge.svg)](https://github.com/VJGeiger/IRresponsible/actions/workflows/r.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![GitHub release](https://img.shields.io/github/v/release/VJGeiger/IRrespnsible)](https://github.com/VJGeiger/IRrespnsible/releases)
+[![Code size](https://img.shields.io/github/languages/code-size/VJGeiger/IRrespnsible)](https://github.com/VJGeiger/IRrespnsible)
+[![Repo size](https://img.shields.io/github/repo-size/VJGeiger/IRrespnsible)](https://github.com/VJGeiger/IRrespnsible)
 
 **Automated ATR-FTIR peak picking, annotation, and publication formatting for R.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
