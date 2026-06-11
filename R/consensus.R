@@ -112,10 +112,11 @@ consensus_peaks <- function(all_spec,
 
 #' Overlay plot with consensus peak regions highlighted
 #'
-#' Draws all spectra as grey lines and colours the background of consensus
-#' wavenumber bins on a red gradient according to how many spectra share that
-#' peak. Useful for visually selecting which peaks to report before running the
-#' automated batch pipeline.
+#' Draws all spectra as grey lines with consensus wavenumber bins highlighted
+#' as coloured tiles. The tile colour encodes how many spectra share a peak
+#' in that bin. Directly mirrors the original `highlight_minima` approach:
+#' frequency is merged back onto the full spectral data so tiles sit on the
+#' spectrum line rather than as a separate background layer.
 #'
 #' @param all_spec     Long `data.frame` from [IRresponsible::load_spectra()].
 #' @param freq         `data.frame` from [IRresponsible::consensus_peaks()].
@@ -124,11 +125,9 @@ consensus_peaks <- function(all_spec,
 #' @param wn_range     Numeric length-2 vector `c(upper, lower)`. Default
 #'   `c(4000, 500)`.
 #' @param show_all     Logical. When `FALSE` (default) only consensus bins
-#'   (`freq$consensus == TRUE`) are highlighted. When `TRUE` all bins are
-#'   shown with their frequency-scaled fill.
-#' @param interactive  Logical. When `TRUE` the plot is converted with
-#'   `plotly::ggplotly()` for interactive inspection. Requires the **plotly**
-#'   package. Default `FALSE`.
+#'   are highlighted. When `TRUE` all bins are shown scaled by frequency.
+#' @param interactive  Logical. When `TRUE` wraps the plot with
+#'   `plotly::ggplotly()`. Requires the \pkg{plotly} package. Default `FALSE`.
 #'
 #' @return A `ggplot` object (or a `plotly` object when `interactive = TRUE`).
 #'
@@ -137,13 +136,12 @@ consensus_peaks <- function(all_spec,
 #' all_spec <- load_spectra("path/to/spectra/")
 #' freq     <- consensus_peaks(all_spec, min_fraction = 0.8)
 #' consensus_plot(all_spec, freq)
-#'
-#' # Interactive version for parameter tuning
 #' consensus_plot(all_spec, freq, interactive = TRUE)
 #' }
 #'
 #' @importFrom ggplot2 ggplot aes geom_tile geom_line scale_fill_gradient
-#' @importFrom ggplot2 scale_x_reverse labs theme_minimal theme element_blank
+#' @importFrom ggplot2 scale_alpha_continuous scale_x_reverse labs
+#' @importFrom ggplot2 theme_minimal theme element_blank
 #' @export
 consensus_plot <- function(all_spec,
                            freq,
@@ -159,28 +157,31 @@ consensus_plot <- function(all_spec,
       all(c("wn", "n", "consensus") %in% names(freq))
   )
 
-  tiles <- if (show_all) freq else freq[freq$consensus, ]
+  # Keep only consensus bins unless show_all
+  freq_plot <- if (show_all) freq else freq[freq$consensus, ]
 
-  g <- ggplot2::ggplot(all_spec, ggplot2::aes(x = .data$wn, y = .data$tm)) +
-    # Consensus region tiles (drawn first, behind spectra lines)
+  g <- ggplot2::ggplot(
+      all_spec,
+      ggplot2::aes(x = .data$wn, y = .data$tm)
+    ) +
     ggplot2::geom_tile(
-      data   = tiles,
+      data        = freq_plot,
       ggplot2::aes(x = .data$wn, y = 50, fill = .data$n, alpha = .data$n),
-      height = Inf,
-      width  = tolerance,
+      height      = Inf,
+      width       = tolerance,
       inherit.aes = FALSE
     ) +
     ggplot2::scale_fill_gradient(
-      low      = "lightyellow",
+      low      = "grey",
       high     = "red",
+      na.value = "white",
       name     = "# spectra\nwith peak"
     ) +
-    ggplot2::scale_alpha_continuous(guide = "none", range = c(0.3, 0.7)) +
-    # Individual spectra overlaid
+    ggplot2::scale_alpha_continuous(guide = "none", range = c(0, 0.6)) +
     ggplot2::geom_line(
       ggplot2::aes(group = .data$sample),
-      colour  = "grey40",
-      alpha   = 0.5,
+      colour    = "grey30",
+      alpha     = 0.5,
       linewidth = 0.4
     ) +
     ggplot2::scale_x_reverse(
@@ -188,12 +189,10 @@ consensus_plot <- function(all_spec,
       breaks = seq(min(wn_range), max(wn_range), by = 500)
     ) +
     ggplot2::labs(
-      x = expression(tilde(nu) ~ "(cm"^{-1}*")"),
-      y = "Transmission (%)",
-      title = paste0(
-        length(unique(all_spec$sample)),
-        " spectra \u2014 consensus regions highlighted"
-      )
+      x     = expression(tilde(nu) ~ "(cm"^{-1}*")"),
+      y     = "Transmission (%)",
+      title = paste0(length(unique(all_spec$sample)),
+                     " spectra -- consensus regions highlighted")
     ) +
     ggplot2::theme_minimal(base_size = 12) +
     ggplot2::theme(
