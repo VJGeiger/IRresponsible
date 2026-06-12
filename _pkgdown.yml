@@ -1,0 +1,87 @@
+url: https://vjgeiger.github.io/IRresponsible/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+home:
+  title: IRresponsible — ATR-FTIR Peak Picking for R
+  description: >
+    Automated ATR-FTIR peak picking, intensity labelling, functional-group
+    annotation, and publication-ready formatting for R. Every spectrum produces
+    a paste-ready string and a verification plot.
+
+navbar:
+  structure:
+    left: [intro, reference, articles]
+    right: [github]
+  components:
+    github:
+      icon: fab fa-github
+      href: https://github.com/VJGeiger/IRresponsible
+
+reference:
+  - title: "Core pipeline"
+    desc: "Read, process, and format a single spectrum"
+    contents:
+      - read_ir
+      - pick_peaks
+      - format_peaks
+      - ir_plot
+
+  - title: "Parameters"
+    desc: "Configure all analysis settings in one place"
+    contents:
+      - ir_params
+
+  - title: "Batch processing"
+    desc: "Process a whole folder of spectra"
+    contents:
+      - batch_process
+      - process_file
+      - load_spectra
+
+  - title: "Consensus workflow"
+    desc: "Find shared peaks across a compound series"
+    contents:
+      - consensus_peaks
+      - consensus_plot
+      - consensus_to_wn
+
+  - title: "Functional-group labels"
+    desc: "Inspect and customise the assignment table"
+    contents:
+      - list_labels
+      - peak_custom_label
+      - peak_remove_label
+      - peak_edit_label
+
+  - title: "Internals"
+    desc: "Lower-level functions exposed for advanced use"
+    contents:
+      - find_peaks_ir
+      - assign_intensity
+      - assign_groups
+
+  - title: "Package"
+    contents:
+      - IRresponsible-package
+
+articles:
+  - title: "Getting started"
+    navbar: ~
+    contents:
+      - getting-started
+
+  - title: "Batch scenarios"
+    navbar: ~
+    contents:
+      - batch-scenarios
+
+authors:
+  Valentin Geiger:
+    href: https://github.com/VJGeiger
+
+footer:
+  structure:
+    left: developed_by
+    right: built_with

@@ -1,0 +1,143 @@
+---
+title: "Batch processing scenarios"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Batch processing scenarios}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(IRresponsible)
+ex <- system.file("example_data", package = "IRresponsible")
+```
+
+This vignette walks through the four main batch processing scenarios.
+All of them call `batch_process()` -- only what goes into `ir_params()` differs.
+
+---
+
+## Scenario 1: Pick and report all peaks
+
+The simplest case. No filtering, no consensus step -- every detected peak
+above the significance threshold is reported for every spectrum.
+
+```{r scenario-1, eval = FALSE}
+p <- ir_params()
+batch_process("path/to/spectra/", params = p)
+```
+
+Use this when you want a complete picture of each spectrum, or when
+you are processing a structurally diverse set of compounds.
+Tune `peak_m` if you get too many noise peaks (increase) or miss
+shoulders (decrease).
+
+---
+
+## Scenario 2: Pick and report consensus peaks only
+
+First find which peaks appear consistently across the series, then restrict
+every spectrum's output to those wavenumbers.
+
+```{r scenario-2, eval = FALSE}
+# Step 1: load all spectra and explore
+all_spec <- load_spectra("path/to/spectra/")
+freq     <- consensus_peaks(all_spec, min_fraction = 0.8)
+consensus_plot(all_spec, freq, interactive = TRUE)  # needs plotly
+
+# Step 2: inspect what was found
+freq[freq$consensus, ]
+
+# Step 3: run the batch restricted to consensus wavenumbers
+p <- ir_params(report_peaks = consensus_to_wn(freq))
+batch_process("path/to/spectra/", params = p)
+```
+
+`min_fraction` controls how strict the consensus is -- `0.8` means a peak
+must appear in at least 80 % of spectra. Start lower (0.5) to explore,
+raise it for a strict series of related compounds.
+
+---
+
+## Scenario 3: Pick and report peaks around given wavenumbers
+
+When you already know which peaks matter -- from the literature, a reference
+compound, or expert knowledge -- specify them directly:
+
+```{r scenario-3, eval = FALSE}
+p <- ir_params(
+  report_peaks     = c(2924, 2854, 1714, 1254, 698),
+  report_tolerance = 20
+)
+batch_process("path/to/spectra/", params = p)
+```
+
+You can also start from consensus peaks and edit the list:
+
+```{r scenario-3b, eval = FALSE}
+wns <- consensus_to_wn(freq)
+wns <- c(wns, 1280)           # add P=O manually
+wns <- wns[wns != 698]        # remove a peak you do not need
+wns <- sort(wns, decreasing = TRUE)
+
+p <- ir_params(report_peaks = wns, report_tolerance = 20)
+batch_process("path/to/spectra/", params = p)
+```
+
+---
+
+## Scenario 4: Customising functional-group labels
+
+All three scenarios above can be combined with custom labels.
+First see what the built-in table contains:
+
+```{r list-labels}
+list_labels()
+```
+
+### Adding a label
+
+```{r add-label, eval = FALSE}
+tbl <- peak_custom_label(1320, 1250, "P=O str")
+```
+
+### Removing a label
+
+```{r remove-label, eval = FALSE}
+tbl <- peak_remove_label("fingerprint region")
+```
+
+### Editing a region boundary
+
+```{r edit-label, eval = FALSE}
+tbl <- peak_edit_label("C=O str", wn_high = 1780, wn_low = 1640)
+```
+
+### Chaining modifications
+
+```{r chain, eval = FALSE}
+tbl <- peak_custom_label(1320, 1250, "P=O str")
+tbl <- peak_custom_label(1720, 1630, "C=O str (thioester)", table = tbl)
+tbl <- peak_remove_label("fingerprint region",               table = tbl)
+```
+
+### Putting it all together
+
+```{r full-example, eval = FALSE}
+# Consensus peaks + custom labels
+tbl <- peak_custom_label(1320, 1250, "P=O str")
+
+p <- ir_params(
+  report_peaks     = consensus_to_wn(freq),
+  assignment_table = tbl
+)
+batch_process("path/to/spectra/", params = p)
+```
+
+To disable functional-group labelling entirely:
+
+```{r disable, eval = FALSE}
+p <- ir_params(assignment_table = NULL)
+batch_process("path/to/spectra/", params = p)
+```

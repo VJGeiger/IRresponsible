@@ -4,7 +4,7 @@
 \alias{assign_groups}
 \title{Vectorised wrapper around .assign_group}
 \usage{
-assign_groups(wn_vec, tbl = .DEFAULT_ASSIGNMENT_TABLE)
+assign_groups(wn_vec, tbl = .default_assignment_table)
 }
 \description{
 Vectorised wrapper around .assign_group
