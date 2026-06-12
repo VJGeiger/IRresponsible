@@ -4,16 +4,16 @@ test_that("ir_params() returns a list with all expected names", {
   expect_named(p, c("peak_m", "anchor_vs", "anchor_s", "anchor_m",
                     "clip_ceiling", "baseline_drift_thr", "smooth_span",
                     "ch_region_mult", "assignment_table",
-                    "report_peaks", "report_tolerance"),
+                    "report_peaks", "report_tolerance", "correct_baseline"),
                ignore.order = TRUE)
 })
 
 test_that("ir_params() defaults are correct", {
   p <- ir_params()
   expect_equal(p$peak_m,             5L)
-  expect_equal(p$anchor_vs,          50)
-  expect_equal(p$anchor_s,           75)
-  expect_equal(p$anchor_m,           90)
+  expect_equal(p$anchor_vs,          25)
+  expect_equal(p$anchor_s,           50)
+  expect_equal(p$anchor_m,           75)
   expect_equal(p$clip_ceiling,       100)
   expect_equal(p$baseline_drift_thr, 5)
   expect_equal(p$smooth_span,        0.5)

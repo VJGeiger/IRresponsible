@@ -46,30 +46,28 @@ test_that("find_peaks_ir() errors on vector too short for m", {
 # ---------------------------------------------------------------------------
 
 test_that("assign_intensity() returns correct labels", {
-  # Flat spectrum mean ~95 -> diffcrit = 5
-  # thr_vs = 50 - 10 = 40, thr_s = 75 - 10 = 65, thr_m = 90 - 10 = 80
+  # Flat spectrum: median = mean = 95, diffcrit = 0
+  # thr_vs = 50, thr_s = 75, thr_m = 90
   spec_tm <- rep(95, 400)
-  labels  <- assign_intensity(c(10, 50, 70, 85), spec_tm)
-  expect_equal(labels, c("vs", "s", "m", "w"))
+  labels  <- assign_intensity(c(10, 60, 80, 95), spec_tm)
+  expect_equal(labels, c("vs", "m", "w", "w"))
 })
 
 test_that("assign_intensity() shifts thresholds for highly absorbing spectrum", {
-  # Heavy absorber: mean ~60 -> diffcrit = 40
-  # thr_vs = 50 - 80 = -30, thr_s = 75 - 80 = -5, thr_m = 90 - 80 = 10
-  # Everything above 10 is labelled w
-  spec_tm <- c(rep(95, 100), rep(5, 100))  # mean ~50, diffcrit ~50
-  labels  <- assign_intensity(c(15, 30, 60), spec_tm)
-  expect_true(all(labels == "w"))
+  # median ~95, mean ~50, diffcrit = 45
+  # thr_vs = 50-45=5, thr_s = 75-45=30, thr_m = 90-45=45
+  spec_tm <- c(rep(95, 100), rep(5, 100))
+  labels  <- assign_intensity(c(35, 49, 60), spec_tm)
+  expect_equal(labels, c("s", "s", "m"))
 })
 
 test_that("assign_intensity() respects custom anchors", {
-  spec_tm <- rep(95, 400)   # diffcrit = 5
+  # flat spectrum: diffcrit = 0, thresholds = anchors directly
+  spec_tm <- rep(95, 400)
   p       <- ir_params(anchor_vs = 40, anchor_s = 60, anchor_m = 80)
-  # thr_vs=30, thr_s=50, thr_m=70
-  labels  <- assign_intensity(c(10, 40, 60, 75), spec_tm, p)
+  labels  <- assign_intensity(c(10, 49, 70, 85), spec_tm, p)
   expect_equal(labels, c("vs", "s", "m", "w"))
 })
-
 
 # ---------------------------------------------------------------------------
 # pick_peaks

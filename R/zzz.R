@@ -26,7 +26,7 @@
 
 #' Vectorised wrapper around .assign_group
 #' @keywords internal
-assign_groups <- function(wn_vec, tbl = .DEFAULT_ASSIGNMENT_TABLE) {
+assign_groups <- function(wn_vec, tbl = .default_assignment_table) {
   vapply(wn_vec, .assign_group, character(1L), tbl = tbl)
 }
 

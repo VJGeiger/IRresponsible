@@ -19,7 +19,6 @@
 #' spec <- read_ir("spectrum.csv")
 #' }
 #'
-#' @importFrom stats smooth.spline predict
 #' @export
 read_ir <- function(path, params = ir_params()) {
   if (!file.exists(path))
